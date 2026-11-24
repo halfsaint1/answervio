@@ -1,3 +1,4 @@
+import { Calculator, FileSignature, ListChecks, PhoneForwarded } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { ContactForm } from "@/components/forms/ContactForm";
 import { ButtonLink, TextLink } from "@/components/ui/ButtonLink";
@@ -13,18 +14,22 @@ export const metadata = pageMetadata({
 
 const questions = [
   {
+    Icon: ListChecks,
     q: "What's included in the price?",
     a: "Ask which features come with each plan, such as calendar booking, transfers, SMS alerts and call recordings.",
   },
   {
+    Icon: Calculator,
     q: "How is usage counted?",
     a: "Ask whether the price is based on calls, minutes or a flat fee, and what happens if you go over in a busy month.",
   },
   {
+    Icon: FileSignature,
     q: "Is there a contract?",
     a: "Ask about minimum terms, notice periods and whether you can pause it in a quiet season.",
   },
   {
+    Icon: PhoneForwarded,
     q: "What about my phone line?",
     a: "Call forwarding is set up with your own phone provider. Check whether they charge for forwarded calls.",
   },
@@ -34,6 +39,7 @@ export default function PricingPage() {
   return (
     <>
       <PageHero
+        eyebrow="Pricing"
         title="Pricing, straight from us."
         intro={
           <>
@@ -53,40 +59,42 @@ export default function PricingPage() {
       />
 
       <section className="section-tight" aria-labelledby="questions-heading">
-        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
-          <div>
-            <h2 id="questions-heading" className="h2 max-w-[14ch]">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="questions-heading" className="h2 max-w-[20ch]">
               Worth asking any call service.
             </h2>
-            <p className="mt-5 max-w-[38ch] text-[var(--ink-2)]">
-              Whoever you choose to answer your phone, these four questions will help you compare like with like.
-            </p>
+            <p className="body-muted">Whoever you choose to answer your phone, these four questions will help you compare like with like.</p>
           </div>
-          <dl className="m-0 grid gap-x-10 sm:grid-cols-2">
-            {questions.map((item) => (
-              <div key={item.q} className="border-t border-[var(--rule-strong)] pt-5 pb-8">
-                <dt className="h4">{item.q}</dt>
-                <dd className="m-0 mt-2 text-[var(--ink-2)]">{item.a}</dd>
+          <dl className="m-0 mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {questions.map(({ Icon, q, a }) => (
+              <div key={q} className="card p-6">
+                <span className="icon-tile icon-tile-brand" aria-hidden="true">
+                  <Icon strokeWidth={2} />
+                </span>
+                <dt className="h4 mt-5">{q}</dt>
+                <dd className="body-muted m-0 mt-2 text-[0.96875rem]">{a}</dd>
               </div>
             ))}
           </dl>
         </div>
       </section>
 
-      <section id="pricing-enquiry" className="section-tight scroll-mt-20 bg-[var(--paper-2)]" aria-labelledby="enquiry-heading">
-        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)] lg:gap-16">
+      <section id="pricing-enquiry" className="section-tight scroll-mt-20 bg-mist" aria-labelledby="enquiry-heading">
+        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.5fr)] lg:gap-14">
           <div>
-            <h2 id="enquiry-heading" className="h2 max-w-[12ch]">
+            <p className="eyebrow">Enquiry</p>
+            <h2 id="enquiry-heading" className="h2 mt-3 max-w-[12ch]">
               Ask for pricing.
             </h2>
-            <p className="mt-5 max-w-[40ch] text-[var(--ink-2)]">
+            <p className="body-muted mt-5 max-w-[40ch]">
               Tell us a little about your business, such as your trade and roughly how many calls you get, and we&rsquo;ll reply by email.
             </p>
-            <p className="mt-5 text-[var(--ink-2)]">
+            <p className="body-muted mt-5">
               Prefer email? Write to <TextLink href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</TextLink>.
             </p>
           </div>
-          <div className="rounded-[var(--radius-l)] bg-[var(--paper)] p-5 sm:p-8">
+          <div className="card p-5 shadow-[var(--shadow-card)] sm:p-8">
             <ContactForm initialTopic="Pricing" />
           </div>
         </div>

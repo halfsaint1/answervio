@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, RotateCcw, StepForward } from "lucide-react";
+import { Pause, PhoneIncoming, Play, RotateCcw, StepForward } from "lucide-react";
 import type { CallExample } from "@/content/types";
 import { JobSheet } from "./JobSheet";
 import { Transcript } from "./Transcript";
@@ -66,22 +66,27 @@ export function CallDemo({ call, revealMap, title = "Example call" }: CallDemoPr
 
   return (
     <div className="call-demo grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10" data-playing={playing} data-interacted={interacted}>
-      <div className="rounded-[var(--radius-l)] border border-[var(--rule-on-petrol)] bg-[var(--petrol-2)]">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--rule-on-petrol)] px-5 py-4 sm:px-6">
-          <div>
-            <p className="font-[650]">{title}</p>
-            <p className="text-[0.8125rem] text-[var(--on-petrol-2)]">Illustrative script, not a recording</p>
+      <div className="call-window">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line-night)] px-5 py-4 sm:px-6">
+          <div className="flex items-center gap-3">
+            <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-[var(--night-3)] text-[var(--signal)]">
+              <PhoneIncoming className="h-[18px] w-[18px]" strokeWidth={2} />
+            </span>
+            <div>
+              <p className="font-[600]">{title}</p>
+              <p className="text-[0.8125rem] text-[var(--on-night-2)]">Illustrative script, not a recording</p>
+            </div>
           </div>
-          <p className="tabular text-[0.8125rem] text-[var(--on-petrol-2)]" aria-hidden="true">
+          <p className="mono tabular rounded-full bg-[var(--night-3)] px-3 py-1.5 text-[var(--on-night-2)]" aria-hidden="true">
             {status}
           </p>
         </div>
 
-        <div className="px-5 sm:px-6">
+        <div className="px-4 py-3 sm:px-6 sm:py-4">
           <Transcript lines={call.lines} current={step >= total ? undefined : step} />
         </div>
 
-        <div className="flex flex-wrap gap-2 border-t border-[var(--rule-on-petrol)] px-5 py-4 sm:px-6">
+        <div className="flex flex-wrap gap-2 border-t border-[var(--line-night)] px-5 py-4 sm:px-6">
           {playing ? (
             <button type="button" onClick={pause} className="btn btn-primary btn-sm">
               <Pause aria-hidden="true" strokeWidth={2.25} />
@@ -106,7 +111,7 @@ export function CallDemo({ call, revealMap, title = "Example call" }: CallDemoPr
 
       <div className="lg:pt-10">
         <JobSheet sheet={call.sheet} revealed={revealed} stamped={stamped} className="demo-sheet" />
-        {call.aside ? <p className="mt-4 text-[0.9375rem] text-[var(--on-petrol-2)]">{call.aside}</p> : null}
+        {call.aside ? <p className="mt-4 text-[0.9375rem] text-[var(--on-night-2)]">{call.aside}</p> : null}
       </div>
 
       <p className="sr-only" aria-live="polite">

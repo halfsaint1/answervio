@@ -1,6 +1,21 @@
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, CalendarDays, Mail, MessageSquareText, Webhook, Zap } from "lucide-react";
+import {
+  ArrowRight,
+  AudioLines,
+  BookOpenText,
+  CalendarCheck,
+  CalendarDays,
+  Car,
+  HardHat,
+  Mail,
+  MessageSquareText,
+  Moon,
+  PhoneForwarded,
+  SlidersHorizontal,
+  Webhook,
+  Wrench,
+  Zap,
+} from "lucide-react";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { HomeFeatures } from "@/components/sections/HomeFeatures";
 import { BeforeAfter } from "@/components/sections/BeforeAfter";
@@ -29,6 +44,9 @@ const integrationIcon = (role: string) => {
   return role.includes("own systems") ? Webhook : Zap;
 };
 
+const momentIcons = [Wrench, Car, HardHat, Moon];
+const controlIcons = [MessageSquareText, BookOpenText, PhoneForwarded, CalendarCheck, AudioLines, SlidersHorizontal];
+
 export default function HomePage() {
   const problemPhoto = photos.siteBreakPhone;
   const controlPhoto = photos.checkingPhone;
@@ -37,128 +55,20 @@ export default function HomePage() {
     <>
       <HomeHero />
 
-      <section className="section" aria-labelledby="problem-heading">
-        <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] lg:gap-20">
-          <div>
-            <h2 id="problem-heading" className="h2 max-w-[14ch]">
-              {problem.heading}
-            </h2>
-            <div className="photo mt-10 aspect-[4/3] max-lg:hidden">
-              <Image src={problemPhoto.src} alt={problemPhoto.alt} fill sizes="(min-width: 1280px) 520px, 40vw" />
-            </div>
-          </div>
-          <div>
-            <dl className="m-0 grid sm:grid-cols-2 sm:gap-x-10">
-              {problem.moments.map((m) => (
-                <div key={m.when} className="border-t border-[var(--rule-strong)] pt-5 pb-8">
-                  <dt className="h4">{m.when}</dt>
-                  <dd className="m-0 mt-2 text-[var(--ink-2)]">{m.text}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-6 rounded-[var(--radius-l)] bg-[var(--signal-tint)] p-6 sm:p-8">
-              <p className="h3 max-w-[24ch] leading-[1.3]">{problem.turn}</p>
-              <p className="mt-4 max-w-[52ch] text-[var(--ink-2)]">{problem.turnBody}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="on-petrol section" aria-labelledby="demo-heading" id="example-call">
+      <section className="border-b border-[var(--line)] py-10 md:py-12" aria-labelledby="integrations-heading">
         <div className="wrap">
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] lg:gap-10">
-            <h2 id="demo-heading" className="h2 max-w-[16ch]">
-              One call, start to finish.
-            </h2>
-            <p className="lead text-[var(--on-petrol-2)] lg:self-end">
-              Play the call or step through it line by line. The job sheet fills in as the details are given.
-            </p>
-          </div>
-          <div className="mt-12 lg:mt-16">
-            <CallDemo call={demoCall} revealMap={demoRevealMap} title="Example call: boiler repair" />
-          </div>
-        </div>
-      </section>
-
-      <HomeFeatures />
-
-      <BeforeAfter />
-
-      <section className="section" aria-labelledby="trades-heading">
-        <div className="wrap">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <h2 id="trades-heading" className="h2 max-w-[14ch]">
-              Built for the way your trade works.
-            </h2>
-            <TextLink href="/solutions">
-              All solutions <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </TextLink>
-          </div>
-          <div className="mt-12">
-            <TradeIndex />
-          </div>
-        </div>
-      </section>
-
-      <section className="on-petrol section" aria-labelledby="steps-heading">
-        <div className="wrap">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <h2 id="steps-heading" className="h2 max-w-[16ch]">
-              Up and running in four steps.
-            </h2>
-            <Link href="/how-it-works" className="text-link inline-flex items-center gap-1.5">
-              How it works in detail <ArrowRight aria-hidden="true" className="h-4 w-4" />
-            </Link>
-          </div>
-          <div className="mt-14">
-            <Steps tone="petrol" />
-          </div>
-        </div>
-      </section>
-
-      <section className="section" aria-labelledby="control-heading">
-        <div className="wrap grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)] lg:gap-20">
-          <div>
-            <h2 id="control-heading" className="h2 max-w-[12ch]">
-              You&rsquo;re always in control.
-            </h2>
-            <p className="lead mt-5 max-w-[40ch] text-[var(--ink-2)]">
-              Answervio works from your rules. Change them from the dashboard whenever your business changes.
-            </p>
-            <div className="photo mt-10 aspect-[3/4] max-w-[420px] max-lg:hidden">
-              <Image src={controlPhoto.src} alt={controlPhoto.alt} fill sizes="420px" />
-            </div>
-          </div>
-          <dl className="m-0 grid content-start sm:grid-cols-2 sm:gap-x-10">
-            {controlPoints.map((c) => (
-              <div key={c.title} className="border-t border-[var(--rule-strong)] pt-5 pb-9">
-                <dt className="h3">{c.title}</dt>
-                <dd className="m-0 mt-3 text-[var(--ink-2)]">{c.body}</dd>
-              </div>
-            ))}
-          </dl>
-        </div>
-      </section>
-
-      <section className="section-tight bg-[var(--paper-2)]" aria-labelledby="integrations-heading">
-        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
-          <div>
-            <h2 id="integrations-heading" className="h3">
-              Works with the tools you already use
-            </h2>
-            <p className="mt-3 max-w-[40ch] text-[var(--ink-2)]">
-              Connect a calendar for bookings, get alerts by email or text, and pass call details on with Zapier or webhooks.
-            </p>
-          </div>
-          <ul className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <h2 id="integrations-heading" className="text-center text-[0.9375rem] font-[500] text-[var(--ink-2)]">
+            Works with the tools you already use
+          </h2>
+          <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-5 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-8 md:gap-x-11">
             {integrations.map((i) => {
               const Icon = integrationIcon(i.role);
               return (
-                <li key={i.name} className="flex items-center gap-3.5 rounded-[var(--radius-m)] border border-[var(--rule)] bg-[var(--sheet)] px-4 py-3.5">
-                  <Icon aria-hidden="true" className="h-5 w-5 flex-none text-[var(--ink-2)]" strokeWidth={2} />
-                  <span>
-                    <span className="block font-[650]">{i.name}</span>
-                    <span className="block text-[0.875rem] text-[var(--ink-3)]">{i.role}</span>
+                <li key={i.name} className="flex items-start gap-2.5 sm:items-center">
+                  <Icon aria-hidden="true" className="h-5 w-5 flex-none text-[var(--ink-3)]" strokeWidth={2} />
+                  <span className="leading-tight">
+                    <span className="block text-[1.0625rem] font-[600] tracking-[-0.015em]">{i.name}</span>
+                    <span className="block text-[0.8125rem] text-[var(--ink-3)]">{i.role}</span>
                   </span>
                 </li>
               );
@@ -167,18 +77,149 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="faq-heading">
-        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
+      <section className="section" aria-labelledby="problem-heading">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="eyebrow">The problem</p>
+            <h2 id="problem-heading" className="h2 max-w-[20ch]">
+              {problem.heading}
+            </h2>
+          </div>
+          <dl className="m-0 mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {problem.moments.map((m, i) => {
+              const Icon = momentIcons[i] ?? Wrench;
+              return (
+                <div key={m.when} className="card-mist p-6">
+                  <span className="icon-tile" aria-hidden="true">
+                    <Icon strokeWidth={2} />
+                  </span>
+                  <dt className="h4 mt-5">{m.when}</dt>
+                  <dd className="body-muted m-0 mt-2 text-[0.96875rem]">{m.text}</dd>
+                </div>
+              );
+            })}
+          </dl>
+
+          <div className="card mt-5 grid overflow-hidden md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+            <div className="photo aspect-[16/10] rounded-none md:aspect-auto md:min-h-[320px]">
+              <Image src={problemPhoto.src} alt={problemPhoto.alt} fill sizes="(min-width: 1200px) 520px, (min-width: 768px) 44vw, 100vw" />
+            </div>
+            <div className="flex flex-col justify-center bg-[var(--sand)] p-6 sm:p-10 lg:p-12">
+              <p className="eyebrow">With Answervio</p>
+              <p className="mt-4 max-w-[24ch] text-[clamp(1.45rem,1.2rem+1vw,2rem)] leading-[1.2] font-[600] tracking-[-0.025em]">{problem.turn}</p>
+              <p className="body-muted mt-4 max-w-[52ch]">{problem.turnBody}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="bg-mist">
+        <HomeFeatures />
+      </div>
+
+      <section className="on-night section" aria-labelledby="demo-heading" id="example-call">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="eyebrow">Example call</p>
+            <h2 id="demo-heading" className="h2 max-w-[18ch]">
+              One call, start to finish.
+            </h2>
+            <p className="lead">Play the call or step through it line by line. The job sheet fills in as the details are given.</p>
+          </div>
+          <div className="mt-12 lg:mt-14">
+            <CallDemo call={demoCall} revealMap={demoRevealMap} title="Example call: boiler repair" />
+          </div>
+        </div>
+      </section>
+
+      <BeforeAfter />
+
+      <section className="section" aria-labelledby="trades-heading">
+        <div className="wrap">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="eyebrow">Solutions</p>
+              <h2 id="trades-heading" className="h2 mt-3 max-w-[18ch]">
+                Built for the way your trade works.
+              </h2>
+            </div>
+            <TextLink href="/solutions">
+              All solutions <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </TextLink>
+          </div>
+          <div className="mt-10">
+            <TradeIndex />
+          </div>
+        </div>
+      </section>
+
+      <section className="section bg-mist" aria-labelledby="steps-heading">
+        <div className="wrap">
+          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div>
+              <p className="eyebrow">How it works</p>
+              <h2 id="steps-heading" className="h2 mt-3 max-w-[18ch]">
+                Up and running in four steps.
+              </h2>
+            </div>
+            <TextLink href="/how-it-works">
+              How it works in detail <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </TextLink>
+          </div>
+          <div className="mt-10">
+            <Steps />
+          </div>
+        </div>
+      </section>
+
+      <section className="section" aria-labelledby="control-heading">
+        <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:gap-14">
           <div>
-            <h2 id="faq-heading" className="h2 max-w-[10ch]">
+            <p className="eyebrow">Control</p>
+            <h2 id="control-heading" className="h2 mt-3 max-w-[14ch]">
+              You&rsquo;re always in control.
+            </h2>
+            <p className="lead mt-5 max-w-[40ch]">
+              Answervio works from your rules. Change them from the dashboard whenever your business changes.
+            </p>
+            <div className="stage mt-10 max-w-[420px] border border-[var(--line)] p-2.5 max-lg:hidden">
+              <div className="photo aspect-[4/3] rounded-[calc(var(--r-l)-6px)]">
+                <Image src={controlPhoto.src} alt={controlPhoto.alt} fill sizes="400px" />
+              </div>
+            </div>
+          </div>
+          <dl className="grid-bordered m-0 content-start self-start sm:grid-cols-2">
+            {controlPoints.map((c, i) => {
+              const Icon = controlIcons[i] ?? SlidersHorizontal;
+              return (
+                <div key={c.title} className="p-6 lg:p-7">
+                  <span className="icon-tile" aria-hidden="true">
+                    <Icon strokeWidth={2} />
+                  </span>
+                  <dt className="h4 mt-5">{c.title}</dt>
+                  <dd className="body-muted m-0 mt-2 text-[0.96875rem]">{c.body}</dd>
+                </div>
+              );
+            })}
+          </dl>
+        </div>
+      </section>
+
+      <section className="section bg-mist" aria-labelledby="faq-heading">
+        <div className="wrap">
+          <div className="section-head">
+            <p className="eyebrow">FAQ</p>
+            <h2 id="faq-heading" className="h2">
               Questions, answered.
             </h2>
-            <p className="mt-5 max-w-[34ch] text-[var(--ink-2)]">
+            <p className="body-muted">
               Something else on your mind? See <TextLink href="/faq">all questions</TextLink> or{" "}
               <TextLink href="/contact">get in touch</TextLink>.
             </p>
           </div>
-          <FaqList items={homeFaqs} />
+          <div className="mx-auto mt-10 max-w-[52rem]">
+            <FaqList items={homeFaqs} />
+          </div>
         </div>
       </section>
 

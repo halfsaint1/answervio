@@ -22,6 +22,7 @@ export default function SolutionsPage() {
   return (
     <>
       <PageHero
+        eyebrow="Solutions"
         title="Built around the work you actually do."
         intro="Every trade gets different calls. Pick yours to see the questions Answervio asks, the rules people usually set and an example call."
         photo={photos.deckBuild}
@@ -29,31 +30,33 @@ export default function SolutionsPage() {
 
       <section className="section" aria-labelledby="trades-list-heading">
         <div className="wrap">
-          <h2 id="trades-list-heading" className="h2 max-w-[16ch]">
-            Choose your trade.
-          </h2>
-          <div className="mt-12">
+          <div className="section-head">
+            <h2 id="trades-list-heading" className="h2 max-w-[16ch]">
+              Choose your trade.
+            </h2>
+          </div>
+          <div className="mt-10">
             <TradeIndex />
           </div>
         </div>
       </section>
 
-      <section className="section-tight bg-[var(--paper-2)]" aria-labelledby="who-heading">
+      <section className="section-tight bg-mist" aria-labelledby="who-heading">
         <div className="wrap grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
           <div>
             <h2 id="who-heading" className="h3 max-w-[18ch]">
               Not on the list?
             </h2>
-            <p className="mt-3 max-w-[40ch] text-[var(--ink-2)]">
+            <p className="body-muted mt-3 max-w-[40ch]">
               Answervio works for most service businesses that take bookings by phone.{" "}
               <TextLink href="/contact">Tell us about yours</TextLink>.
             </p>
           </div>
-          <ul className="grid gap-0 md:grid-cols-3 md:gap-8">
+          <ul className="grid gap-4 md:grid-cols-3">
             {shared.map((s) => (
-              <li key={s.title} className="border-t border-[var(--rule-strong)] pt-5 pb-6">
+              <li key={s.title} className="card p-6">
                 <h3 className="h4">{s.title}</h3>
-                <p className="mt-2 text-[var(--ink-2)]">{s.body}</p>
+                <p className="body-muted mt-2 text-[0.96875rem]">{s.body}</p>
               </li>
             ))}
           </ul>

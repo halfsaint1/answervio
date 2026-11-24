@@ -89,7 +89,7 @@ test.describe("call demo", () => {
     await page.goto("/");
     const demo = page.locator(".call-demo");
     await expect(demo.getByText("It's Sarah Williams, TR1 2AB.")).toBeVisible();
-    await expect(demo.locator('.stamp[data-stamped="true"]')).toHaveText(/Booked/);
+    await expect(demo.locator('.sheet-status[data-stamped="true"]')).toHaveText(/Booked/);
     await expect(demo.locator("[aria-live]")).toHaveText("");
   });
 
@@ -101,9 +101,9 @@ test.describe("call demo", () => {
     await expect(demo.locator("[aria-live]")).not.toHaveText("");
     await demo.getByRole("button", { name: "Resume" }).click();
     await demo.getByRole("button", { name: "Pause" }).click();
-    const filled = await demo.locator('.docket-row[data-filled="true"]').count();
+    const filled = await demo.locator('.sheet-row[data-filled="true"]').count();
     await page.waitForTimeout(3000);
-    await expect(demo.locator('.docket-row[data-filled="true"]')).toHaveCount(filled);
+    await expect(demo.locator('.sheet-row[data-filled="true"]')).toHaveCount(filled);
     await expect(demo.getByRole("button", { name: "Resume" })).toBeVisible();
   });
 
@@ -111,13 +111,13 @@ test.describe("call demo", () => {
     await page.goto("/");
     const demo = page.locator(".call-demo");
     await demo.getByRole("button", { name: "Start again" }).click();
-    await expect(demo.locator('.docket-row[data-filled="true"]')).toHaveCount(0);
-    await expect(demo.locator('.stamp[data-stamped="false"]')).toHaveCount(1);
+    await expect(demo.locator('.sheet-row[data-filled="true"]')).toHaveCount(0);
+    await expect(demo.locator('.sheet-status[data-stamped="false"]')).toHaveCount(1);
     await demo.getByRole("button", { name: "Next line" }).click();
-    await expect(demo.locator('.docket-row[data-filled="true"]')).toHaveCount(1);
+    await expect(demo.locator('.sheet-row[data-filled="true"]')).toHaveCount(1);
     await demo.getByRole("button", { name: /Resume|Play the call/ }).click();
-    await expect(demo.locator('.stamp[data-stamped="true"]')).toBeVisible({ timeout: 15_000 });
-    await expect(demo.locator('.docket-row[data-filled="true"]')).toHaveCount(4);
+    await expect(demo.locator('.sheet-status[data-stamped="true"]')).toBeVisible({ timeout: 15_000 });
+    await expect(demo.locator('.sheet-row[data-filled="true"]')).toHaveCount(4);
   });
 });
 

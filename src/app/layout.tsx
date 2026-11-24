@@ -1,16 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Geist_Mono, Instrument_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { CONTACT_EMAIL, SITE_URL, site } from "@/content/site";
 import "./globals.css";
 
-const archivo = Archivo({
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  axes: ["wdth"],
   display: "swap",
-  variable: "--font-archivo",
+  variable: "--font-instrument",
+});
+
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  display: "swap",
+  preload: false,
+  variable: "--font-geist-mono",
 });
 
 export const metadata: Metadata = {
@@ -31,7 +38,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f2e38",
+  themeColor: "#ffffff",
   colorScheme: "light",
 };
 
@@ -59,7 +66,7 @@ const software = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en-GB" className={archivo.variable}>
+    <html lang="en-GB" className={`${instrument.variable} ${geistMono.variable}`}>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

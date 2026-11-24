@@ -4,7 +4,7 @@ type Item = { id: string; q: string; a: string[] };
 
 function Accordion({ items }: { items: Item[] }) {
   return (
-    <div>
+    <div className="faq-list">
       {items.map((item) => (
         <details key={item.id} className="faq-item" id={item.id}>
           <summary>

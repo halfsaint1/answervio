@@ -92,8 +92,8 @@ export function ContactForm({ initialTopic = "Something else" }: { initialTopic?
 
   if (status === "success") {
     return (
-      <div className="rounded-[var(--radius-l)] border border-[var(--rule)] bg-[var(--sheet)] p-6 sm:p-8" role="status">
-        <span className="stamp">
+      <div className="rounded-[var(--r-m)] border border-[var(--line)] bg-white p-6 sm:p-8" role="status">
+        <span className="sheet-status">
           <Check aria-hidden="true" className="h-4 w-4" strokeWidth={3} />
           Sent
         </span>
@@ -132,7 +132,7 @@ export function ContactForm({ initialTopic = "Something else" }: { initialTopic?
           ref={summaryRef}
           tabIndex={-1}
           role="alert"
-          className="rounded-[var(--radius-m)] border-2 border-[var(--danger)] bg-[var(--sheet)] p-5 outline-none"
+          className="rounded-[var(--r-m)] border border-[var(--danger)] bg-[var(--danger-tint)] p-5 outline-none"
         >
           {serverMessage ? (
             <>

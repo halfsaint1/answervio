@@ -1,94 +1,100 @@
 # Answervio design system
 
-**Direction: "the job docket".** Every call becomes a job sheet. The site borrows from the carbon-copy job sheets tradespeople already use: petrol-ink type on top-copy paper, a perforated tear edge, ruled rows and a "Booked" stamp. Authentic trade photography does the human work. Product moments are drawn as dockets, never as fake dashboards.
+**Direction: "bright front desk".** The site is light, calm and product-led, like a well-run reception desk. Clean white structure and a centred, confident hero sit on top. Underneath, warm sand "stages" hold floating product cards that show a call turning into a booking. Authentic trade photography does the human work. Every product visual is drawn in HTML and CSS and labelled as illustrative or an example.
 
-The tokens live in `src/app/globals.css`. Tailwind 4 reads them through `@theme inline`, so both `bg-petrol` and `bg-[var(--petrol)]` work.
+The direction blends two references, studied in `docs/redesign-reference.md` with measured computed styles and screenshots:
 
-## Why this direction
+- **From JustCall:** a white page and a crisp ink colour, Instrument Sans at semibold weight with tight tracking, and a centred hero with a large product composition below it. Also a tabbed feature showcase, dark navy bands for the "watch it work" moment, and a strip of tools where a logo wall would usually go.
+- **From LobbyStack:** warm sand surfaces behind product shots and pill buttons in the ink colour. Floating call and booking cards with layered soft shadows, mono eyebrows, bordered grids for steps and controls, a centred bordered FAQ, and a sand closing CTA.
 
-The brief proposed three routes. They were weighed on credibility with ordinary tradespeople, distinctiveness, conversion clarity and maintainability:
+Only the visual language was borrowed. No text, logos, screenshots, illustrations or other assets were copied, and no page is a pixel copy. The site has no testimonials, statistics, customer logos, ratings or awards. Where the references use a logo wall, Answervio shows a text-only strip of the real integrations it supports (calendars, phone, email and SMS).
 
-1. **Modern editorial trade-tech.** Strong typography, but it tends towards magazine-style decoration that reads as "agency".
-2. **Premium industrial minimalism.** Credible, but cold, and close to every other SaaS site.
-3. **Human-centred SaaS with authentic trade photography.** Warm, but generic on its own.
-
-The docket direction combines the photography of the third route with an object the audience recognises. That gives the site a signature component: the job sheet appears in the hero, the demo, the trade pages and the call summaries. Competitors mostly use chat bubbles or dashboards, so it stands out (see `docs/competitive-research.md`).
+The tokens live in `src/app/globals.css`, and Tailwind 4 reads them through `@theme inline`. Components mostly use arbitrary values such as `bg-[var(--mist)]` and `rounded-[var(--r-m)]`.
 
 ## Colour
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--petrol` | `#0f2e38` | Header, hero bands, footer, demo backgrounds |
-| `--petrol-2` / `--petrol-3` | `#163c48` / `#1e4b58` | Raised surfaces on petrol, dark button hover |
-| `--on-petrol` / `--on-petrol-2` | `#f2f4f3` / `#a9c1c7` | Text on petrol, primary and secondary |
-| `--paper` / `--paper-2` | `#f2f4f3` / `#e6eae8` | Page background, alternate section background |
-| `--sheet` | `#ffffff` | Dockets, inputs, cards |
-| `--ink` / `--ink-2` / `--ink-3` | `#12313b` / `#3f555c` / `#4d6167` | Text: primary, body, secondary labels |
-| `--signal` | `#f2b33d` | The **only** accent: primary buttons, focus on petrol, link underlines, current-page markers |
-| `--signal-tint` | `#fbe8bf` | Yellow-copy panels, draft notices |
-| `--success` / `--danger` | `#2c6e52` / `#a3261c` | Booked stamp and ticks / form errors |
-| `--rule`, `--rule-strong`, `--rule-on-petrol` | translucent ink or paper | Hairlines and ruled rows |
+| `--bg` | `#ffffff` | Page background, cards |
+| `--mist` / `--mist-2` | `#f7f8fa` / `#eef1f5` | Alternate sections, inset boxes, current nav pill |
+| `--sand` / `--sand-2` | `#f6f2ec` / warmer tint | Only for `.stage` product backdrops, the CTA band and example boxes |
+| `--ink` / `--ink-2` / `--ink-3` | `#0b1220` / `#475467` / `#5b6474` | Text: headings and primary buttons, body, secondary labels |
+| `--line` / `--line-strong` | `#e6e8ec` / `#d0d5dd` | Hairlines, card borders, outlined buttons |
+| `--brand` / `--brand-ink` / `--brand-tint` | `#0b7a5c` / `#075c45` / `#e5f4ee` | Ticks, icon tiles, eyebrows, focus rings, "Booked" chips, "With Answervio" column |
+| `--signal` | `#f2b33d` | Logo dot, plus eyebrows and the speaker marker on dark bands. Never used as text on white |
+| `--danger` / `--danger-tint` | `#b42318` / pale red | Form errors, urgent chips, "Not for emergencies" note |
+| `--night` / `--night-2` / `--night-3` | `#0b1220` / `#151e2f` / `#202b40` | Footer, demo bands, raised surfaces on dark |
+| `--on-night` / `--on-night-2` | near-white / `#a4aec0` | Text on dark |
 
-Contrast: `--ink-3` was darkened from `#5a6e74` to `#4d6167` after axe flagged about 4.3:1 on `--paper-2`. It is now about 5.4:1. Amber is only ever paired with ink text, never with white.
+Contrast is WCAG AA throughout. `--brand` on white is about 5.3:1 and `--ink-3` on `--mist-2` passes too. The `.on-night` class switches eyebrows, links and primary buttons to their dark-band variants: primary buttons turn white with ink text.
 
 ## Typography
 
-There is one family, **Archivo** (variable weight and width). Width is the main tool for hierarchy:
+There are two families, loaded through `next/font/google`. Both are SIL Open Font License:
 
-| Class | Weight / width | Size | Line height |
+- **Instrument Sans** (variable, `--font-instrument`) is used for everything.
+- **Geist Mono** (400 and 500, not preloaded, `--font-geist-mono`) is used only for eyebrows, step numbers and small status labels.
+
+| Class | Weight | Size | Tracking |
 | --- | --- | --- | --- |
-| `.display` | 760 / wdth 74 | clamp(2.6rem → 5.75rem) | 0.94 |
-| Page h1 (inline in `PageHero`) | 760 / wdth 74 | clamp(2.4rem → 4.5rem) | 0.98 |
-| `.h2` | 740 / wdth 76 | clamp(2rem → 3.6rem) | 1.0 |
-| `.h3` | 680 / wdth 82 | clamp(1.35rem → 1.75rem) | 1.12 |
-| `.h4` | 650 / wdth 100 | 1.0625rem | 1.3 |
-| `.lead` | 400 | clamp(1.0625rem → 1.3rem) | 1.5 |
-| Body | 400 / wdth 100 | clamp(1rem → 1.0625rem) | 1.6 |
-| `.label`, docket `dt` | 550–600 | 0.8125rem | 1.3 |
+| `.display` (home h1) | 600 | clamp(2.5rem → 4.25rem) | −0.032em |
+| `.page-title` (other h1s) | 600 | clamp(2.25rem → 3.5rem) | −0.03em |
+| `.h2` | 600 | clamp(1.9rem → 2.85rem) | −0.028em |
+| `.h3` | 600 | clamp(1.2rem → 1.45rem) | −0.015em |
+| `.h4` | 600 | about 1.0625rem | −0.005em |
+| `.lead` | 400 | clamp(1.0625rem → 1.25rem) | normal |
+| Body | 400 | clamp(1rem → 1.0625rem) | normal |
+| `.eyebrow` | Geist Mono 500, uppercase | 0.75rem | 0.08em |
 
-Headings use `text-wrap: balance` and body text uses `text-wrap: pretty`. Measures are capped with `max-w-[NNch]`. There are no eyebrow labels and no uppercase micro-labels.
+Headings use `text-wrap: balance`. Leads and body text use `text-wrap: pretty`.
 
 ## Shape, space and depth
 
-- Radii: `--radius-s` 4px (stamps, chips), `--radius-m` 6px (buttons, inputs), `--radius-l` 10px (photos, panels, dockets).
-- Layout: `.wrap` max 1280px with `--gutter` clamp(20px → 56px). `.section` padding clamp(72px → 136px), `.section-tight` clamp(56px → 96px).
-- Shadows are kept for dockets only: `--shadow-sheet` and `--shadow-lift`. Everything else is flat and separated by hairlines.
-- Grids use explicit `minmax(0, 1fr)` tracks. Implicit tracks overflowed at 320px during testing.
+- Radii: `--r-xs` 6px (chips), `--r-s` 10px (icon tiles, inputs), `--r-m` 14px (cards), `--r-l` 20px (feature panels, photos), `--r-xl` 28px (stages). Buttons and pills are fully rounded.
+- Layout: `.wrap` max 1200px with `--gutter` clamp(20px → 48px). Sections alternate white and `.bg-mist`. A `.section-head` gives a centred eyebrow, h2 and lead.
+- Depth: `--shadow-card` is a hairline ring plus a soft warm drop shadow. `--shadow-float` is deeper and used for cards floating on a stage. Flat surfaces are separated by `--line`.
+- Grids use explicit `minmax(0, 1fr)` tracks. `.grid-bordered` draws shared 1px borders with `box-shadow: -1px -1px 0` on its children, in the LobbyStack style.
 
 ## Components
 
-| Component | File | Notes |
+| Component | File / classes | Notes |
 | --- | --- | --- |
-| Docket / job sheet | `components/product/JobSheet.tsx`, `.docket*` CSS | Perforated top edge drawn with a CSS mask, ruled `dl` rows, and a stamp plus note footer. `revealed` and `stamped` props drive the demo |
-| Transcript | `components/product/Transcript.tsx` | Ordered list of turns. Caller in `--on-petrol-2`, Answervio in amber. `data-state` gives pending / current / done |
-| Call demo | `components/product/CallDemo.tsx` | Renders complete on the server. Play, Pause, Next line and Start again controls, with a polite live region. The signature interaction |
-| Hero sequence | `components/sections/HomeHero.tsx` | Five-stage call-to-booking docket overlapping the photo, labelled "Illustrative" |
-| Buttons | `.btn`, `.btn-primary` (amber), `.btn-dark`, `.btn-outline`, `.btn-sm` | 52px tall (44px small). `ButtonLink` picks `<a>` or `<Link>` |
-| Text link | `.text-link`, `TextLink` | Amber 2px underline that darkens on hover |
-| Header | `components/layout/Header.tsx` | Sticky petrol bar. Desktop nav from 1024px. Below that, a native `<dialog>` menu with focus loop, Escape, focus return and scroll lock |
-| FAQ | `components/sections/FaqList.tsx`, `FaqBrowser.tsx` | Native `<details>` with animated `::details-content`. The FAQ page adds search and topic anchors |
-| Forms | `.field`, `.input`, `.field-error`, `components/forms/ContactForm.tsx` | Visible labels, hints, an error summary that takes focus, and inline errors linked by `aria-describedby` |
-| Page hero | `components/sections/PageHero.tsx` | Petrol band, h1, intro, actions, and an optional photo or aside. Breadcrumbs on trade pages |
-| CTA band | `components/sections/CtaBand.tsx` | Closing petrol band with a photo on desktop |
-| Legal page | `components/sections/LegalPage.tsx` | Draft banner and highlighted `[placeholder]` marks |
+| Header | `components/layout/Header.tsx`, `.site-header` | Sticky, translucent white with blur. Pill nav links, with the current page on `--mist-2`. "Log in" text link plus a "Get started" pill to `app.answervio.com`. Below 1024px, a native `<dialog>` menu with focus loop, Escape, focus return and scroll lock |
+| Footer | `components/layout/Footer.tsx` | Night band with the light logo, mono group headings, and the email address as an outlined pill |
+| Buttons | `.btn` + `-primary` (ink), `-dark`, `-outline`, `-sm` | 50px pills (44px small). Primary buttons turn white on night bands. `ButtonLink` picks `<a>` or `<Link>` |
+| Pill / chip | `.pill`, `.chip`, `.chip-booked`, `.chip-urgent` | Hero tagline pill and status chips |
+| Cards | `.card`, `.card-mist`, `.card-lift`, `.icon-tile`, `.icon-tile-brand` | 14px radius. Lucide icons inside 10px tiles |
+| Stage | `.stage`, `.float-card`, `.window-dots` | Sand backdrop with faint ruled lines and a radial glow. Floating cards sit on it. Used for every product illustration |
+| Home hero | `components/sections/HomeHero.tsx` | Centred pill, h1, lead, CTAs and ticks. Below them, a stage holding the photo with an "Incoming call" float card and a "Call to booking" window card, labelled "Illustrative" |
+| Feature tabs | `components/sections/FeatureTabs.tsx` (client), `HomeFeatures.tsx`, `FeatureVisuals.tsx` | ARIA tabs with roving tabindex and Arrow, Home and End keys. Every panel is server-rendered, and inactive panels get `hidden` |
+| Job sheet | `components/product/JobSheet.tsx`, `.job-card*`, `.sheet-row`, `.sheet-status` | Was `.docket*`, `.docket-row` and `.stamp`. Header with an icon tile and an "Illustrative" label, `dl` rows, and a status footer. `revealed` and `stamped` drive the demo through `data-filled` and `data-stamped` |
+| Transcript / call demo | `components/product/Transcript.tsx`, `CallDemo.tsx`, `.call-window`, `.turn` | Chat bubbles: caller on `--night-3`, Answervio on white. Renders complete on the server. Play, Pause, Next line and Start again, with a polite live region |
+| Before / after | `components/sections/BeforeAfter.tsx` | Rounded table with a brand-tint "With Answervio" column. Becomes a card per row on mobile |
+| Steps | `components/sections/Steps.tsx` | Bordered 4-column grid with mono "Step N" labels. The old `tone` prop was removed |
+| Trade index | `components/sections/TradeIndex.tsx` | Photo cards with an arrow circle and a sand example box |
+| Page hero | `components/sections/PageHero.tsx` | Light gradient band. Takes optional `eyebrow`, breadcrumbs, a photo on a stage with a `photoCard`, or an `aside`. Centred when there is no media |
+| FAQ | `FaqList.tsx`, `FaqBrowser.tsx`, `.faq-list`, `.faq-item` | Native `<details>` in a centred bordered list with a rotating plus icon and animated `::details-content`. The FAQ page adds search and topic anchors |
+| CTA band | `components/sections/CtaBand.tsx` | Full-width sand stage, centred. Decorative "Call answered" and "Visit booked" cards appear at xl only |
+| Forms | `.field`, `.input`, `.field-error`, `components/forms/ContactForm.tsx` | 48px inputs with a brand focus ring and a custom chevron on selects. Error summary takes focus, inline errors are linked with `aria-describedby`, and success uses `.sheet-status` |
+| Legal page | `components/sections/LegalPage.tsx` | Light hero, an amber-tint draft note, and highlighted `[placeholder]` marks |
 
 ## Motion
 
-- Easing: `--ease-out` cubic-bezier(0.23, 1, 0.32, 1) for entrances and state changes, and `--ease-in-out` for movement on screen.
-- Budgets: UI feedback 160–300ms. The hero docket entrance is 520ms and plays once. The menu drawer is 260ms.
-- Animated moments: hero docket entrance, demo line dimming and row ink-in, the "Booked" stamp, FAQ expand, button press (`scale(0.97)`), arrow nudge on hover, and the trade thumbnail zoom.
-- Under `prefers-reduced-motion`, movement is removed. The menu keeps a 160ms opacity fade and smooth scrolling is off.
-- Hover motion only applies where hover exists. Tailwind 4 `hover:` is gated, and `.btn` arrow motion sits behind `@media (hover: hover)`.
+- Easing: `--ease-out` cubic-bezier(0.23, 1, 0.32, 1) for entrances and state changes. `--ease-in-out` for movement on screen.
+- Budgets: UI feedback 160–220ms, tab panel 320ms, FAQ 280ms, menu 260ms, hero entrance (`.enter` with a staggered `--d` delay) 560ms, played once.
+- Animated moments: hero entrance, tab panel fade-in, demo row ink-in and status pop, FAQ expand, button press, arrow nudge on hover, and card lift. Nothing loops.
+- Under `prefers-reduced-motion`, movement is removed: entrances render in place, the menu keeps a short opacity fade, and smooth scrolling is off.
+- Hover motion only applies where hover exists (`@media (hover: hover)` and Tailwind 4's gated `hover:`).
 
 ## Voice
 
 - British English with short, confident sentences that describe specific situations: under a sink, up a ladder, tea on the table.
 - No buzzwords, no exclamation marks, no unsupported guarantees.
-- Capabilities are stated as conditional where they depend on a provider or on settings: "where available", "if you switch SMS alerts on", "depending on your phone provider".
+- Capabilities are conditional where they depend on a provider or on settings: "where available", "if you switch SMS alerts on", "depending on your phone provider".
 
 ## Anti-patterns avoided on purpose
 
 - Purple or blue gradients, robots, headset call-centre imagery.
-- Zero-padded step numbers, eyebrow labels, three identical cards.
-- Fake dashboards, live counters, invented statistics, testimonials and ratings.
-- Integration logos without permission.
+- Fake dashboards, live counters, invented statistics, testimonials, ratings and customer logo walls.
+- Integration logos used without permission. The integrations strip is text only.
+- Copying reference sites' copy, illustrations or layouts pixel for pixel.

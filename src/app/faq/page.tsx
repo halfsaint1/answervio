@@ -26,6 +26,7 @@ export default function FaqPage() {
   return (
     <>
       <PageHero
+        eyebrow="FAQ"
         title="Straight answers."
         intro="How Answervio handles your calls, your number, your bookings and your business information. If your question isn't here, ask us."
       />
