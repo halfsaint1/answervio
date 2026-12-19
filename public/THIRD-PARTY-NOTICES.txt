@@ -1,0 +1,2 @@
+© 2026 LobbyStack contributors. MIT License.
+https://github.com/lobbystack/lobbystack/blob/main/LICENSE

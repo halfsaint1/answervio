@@ -7,9 +7,9 @@ import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   path: "/faq",
-  title: "Questions about AI call answering for trades",
+  title: "Questions about your number, bookings and setup",
   description:
-    "Straight answers about Answervio: keeping your number, when it answers, booking appointments, urgent calls, languages, call summaries and getting started.",
+    "Keeping your number, when Answervio answers, booking appointments, urgent calls, languages, call summaries and getting started.",
 });
 
 const faqSchema = {
@@ -26,9 +26,8 @@ export default function FaqPage() {
   return (
     <>
       <PageHero
-        eyebrow="FAQ"
-        title="Straight answers."
-        intro="How Answervio handles your calls, your number, your bookings and your business information. If your question isn't here, ask us."
+        title="Questions about your number, bookings and setup."
+        intro="When it answers, what it books, and the summary after the call. If your question isn't here, email us."
       />
       <section className="section-tight" aria-label="Frequently asked questions">
         <div className="wrap">

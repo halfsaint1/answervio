@@ -48,6 +48,21 @@ There are two families, loaded through `next/font/google`. Both are SIL Open Fon
 
 Headings use `text-wrap: balance`. Leads and body text use `text-wrap: pretty`.
 
+### Wordmark
+
+Symbol plus wordmark, in the way fasthosts.co.uk sets its own logo: **condensed, bold, italic, all caps, 29px**. Their logo box measures 146 × 25, and the wordmark here runs one size up at 29px to carry a 25px mark, and the letterforms are **Barlow Semi Condensed 700 italic**, the closest free stand-in for Antenna Condensed, which is commercial and cannot be embedded. Loaded for the logo alone (`--font-logo`) and never used for page copy.
+
+The two halves are drawn to fit each other, not just placed side by side:
+
+- **Name.** "ANSWERVIO", all caps, tracking +0.01em. Caps have no x-height to soften them, so the tracking is opened up; at the lowercase setting the counters close and the word turns into a black slab.
+- **Proportion.** The symbol is a narrow bubble, not a round one, so it shares the condensed rhythm of the letters. It is sized to the cap height (25px), not to the ascender box.
+- **Angle.** It is rotated −6° to travel with the italic slant. An upright mark beside slanted type looks borrowed.
+- **Weight.** Its wall is drawn to match the stem weight of the 700 caps at 25px, with the counter centred on the body so it reads as a clean hole rather than an off-centre blob.
+- **Gap.** 0.28em. Tighter and the italic's "a" crowds the mark; looser and they read as two objects.
+- **No amber dot** in the header lockup: at this size it reads as grit. The dot lives in the square formats only — favicon, app icon, social image.
+
+Rules: never re-set the wordmark in another face, straighten the mark, stretch either part, change the case of the name, or add a dot back at header size. Minimum size 96px wide overall.
+
 ## Shape, space and depth
 
 - Radii: `--r-xs` 6px (chips), `--r-s` 10px (icon tiles, inputs), `--r-m` 14px (cards), `--r-l` 20px (feature panels, photos), `--r-xl` 28px (stages). Buttons and pills are fully rounded.
@@ -65,7 +80,9 @@ Headings use `text-wrap: balance`. Leads and body text use `text-wrap: pretty`.
 | Pill / chip | `.pill`, `.chip`, `.chip-booked`, `.chip-urgent` | Hero tagline pill and status chips |
 | Cards | `.card`, `.card-mist`, `.card-lift`, `.icon-tile`, `.icon-tile-brand` | 14px radius. Lucide icons inside 10px tiles |
 | Stage | `.stage`, `.float-card`, `.window-dots` | Sand backdrop with faint ruled lines and a radial glow. Floating cards sit on it. Used for every product illustration |
-| Home hero | `components/sections/HomeHero.tsx` | Centred pill, h1, lead, CTAs and ticks. Below them, a stage holding the photo with an "Incoming call" float card and a "Call to booking" window card, labelled "Illustrative" |
+| Home hero | `components/sections/HomeHero.tsx`, `CallOrb.tsx`, `.call-orb*` | Two columns: eyebrow, left-aligned h1, three ticked claims and two CTAs on the left; the call orb on the right. Below it, the business-search claim card (`#lp-entry`) is kept so the personalised onboarding path survives |
+| What it does | `components/sections/WhatItDoes.tsx`, `WhatItDoesPanel.tsx` | Centred eyebrow, two-line h2 and intro. Below: a three-column grid (0.95 / 2.05 / 0.95) with two features either side of a square product panel. Each feature is a 44px bordered icon tile, title and short paragraph. The panel reuses `.stage` and `.float-card`, holds two tilted mock cards and is labelled "Illustrative". Stacks to one column below md |
+| Call orb | `components/sections/CallOrb.tsx` | Four irregular concentric rings (one SVG path reused at four scales and rotations) around a dark core button, with a "Start call" pill. Opens the LobbyStack voice widget when configured, otherwise links to `#try-the-voice`. Ring geometry lives in SVG transform attributes, so the breathing animation touches only opacity and container scale, and is gated behind `prefers-reduced-motion` |
 | Feature tabs | `components/sections/FeatureTabs.tsx` (client), `HomeFeatures.tsx`, `FeatureVisuals.tsx` | ARIA tabs with roving tabindex and Arrow, Home and End keys. Every panel is server-rendered, and inactive panels get `hidden` |
 | Job sheet | `components/product/JobSheet.tsx`, `.job-card*`, `.sheet-row`, `.sheet-status` | Was `.docket*`, `.docket-row` and `.stamp`. Header with an icon tile and an "Illustrative" label, `dl` rows, and a status footer. `revealed` and `stamped` drive the demo through `data-filled` and `data-stamped` |
 | Transcript / call demo | `components/product/Transcript.tsx`, `CallDemo.tsx`, `.call-window`, `.turn` | Chat bubbles: caller on `--night-3`, Answervio on white. Renders complete on the server. Play, Pause, Next line and Start again, with a polite live region |

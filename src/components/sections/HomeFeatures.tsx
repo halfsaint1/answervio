@@ -45,7 +45,7 @@ export function HomeFeatures() {
     <section className="section" aria-labelledby="features-heading">
       <div className="wrap">
         <div className="section-head">
-          <p className="eyebrow">What it handles</p>
+          <p className="eyebrow">On a call</p>
           <h2 id="features-heading" className="h2 max-w-[24ch]">
             {homeFeatures.heading}
           </h2>

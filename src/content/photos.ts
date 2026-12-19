@@ -1,7 +1,43 @@
 import type { Photo } from "./types";
 
-/** Every photo is licensed under the Unsplash License; credits live in docs/asset-inventory.md. */
+/** Image sources, including the two generated homepage scenes, are in docs/asset-inventory.md. */
 export const photos = {
+  reviewDan: {
+    src: "/images/reviews/dan-heating.jpg",
+    alt: "Portrait of Dan, a UK heating engineer outside a brick terraced street with a white van behind him.",
+    width: 1024,
+    height: 1024,
+  },
+  reviewPriya: {
+    src: "/images/reviews/priya-plumber.jpg",
+    alt: "Portrait of Priya, a UK plumber in a dark work polo inside a bright home hallway.",
+    width: 1024,
+    height: 1024,
+  },
+  reviewTom: {
+    src: "/images/reviews/tom-electrician.jpg",
+    alt: "Portrait of Tom, a UK electrician in a charcoal work jacket on a residential street.",
+    width: 1024,
+    height: 1024,
+  },
+  rooferTiles: {
+    src: "/images/photos/roofer-tiles.webp",
+    alt: "A roofer fitting a clay tile on a terraced house roof.",
+    width: 1254,
+    height: 1254,
+  },
+  plumberRadiator: {
+    src: "/images/photos/plumber-radiator.webp",
+    alt: "A plumber adjusting a radiator valve beside a bay window.",
+    width: 1254,
+    height: 1254,
+  },
+  joinerOak: {
+    src: "/images/photos/joiner-oak.webp",
+    alt: "A joiner using a hand plane to smooth an oak worktop.",
+    width: 1254,
+    height: 1254,
+  },
   heroPlumber: {
     src: "/images/photos/hero-plumber-bathroom.jpg",
     alt: "A plumber in overalls works on exposed pipework in a bathroom cupboard, toolbox beside him.",

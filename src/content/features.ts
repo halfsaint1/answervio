@@ -14,7 +14,7 @@ export const featureDetails: FeatureDetail[] = [
     key: "call-answering",
     title: "Call answering",
     summary:
-      "Answervio picks up and holds a natural conversation, not a menu of options. Run it on every call, or only when you can't get to the phone.",
+      "Answervio picks up and answers the question: hours, prices, or what's wrong. Run it on every call, or only when you can't get to the phone.",
     points: [
       "Every call, or only out of hours, when the line is busy or when you're on a job",
       "Your greeting, your tone, your business name",
@@ -45,7 +45,7 @@ export const featureDetails: FeatureDetail[] = [
       "Name, number and reason for calling on every call",
       "Extra questions you write in plain language",
       "Details saved against the call in your dashboard",
-      "Handy for quotes: you follow up with the full picture",
+      "Quote calls come back with the address and what they want doing",
     ],
   },
   {
@@ -66,10 +66,10 @@ export const featureDetails: FeatureDetail[] = [
     summary:
       "Import your website, upload PDFs, Word documents or text files, and add your services, prices, hours, areas and policies in the dashboard.",
     points: [
-      "Answers come from your own facts, not guesswork",
+      "Answers come from the hours, prices and files you've added",
       "Quotes as an exact price, a starting price, a range, or passed to you",
       "Staff instructions for anything it should always or never say",
-      "Update it whenever your business changes, with no developer needed",
+      "Change the hours and prices yourself when they change",
     ],
   },
   {

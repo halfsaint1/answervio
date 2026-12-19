@@ -1,21 +1,76 @@
 import type { CallExample } from "./types";
+import { starterTerms } from "./pricing";
 
 export const homeHero = {
-  headline: "You're on the job. We're on the phone.",
+  eyebrow: "For UK trades",
+  /** Two hard lines — outcome first, then the concrete loss. */
+  headlineLines: ["Never lose a job", "to a missed call."],
+  /** One short line under the headline: what happens on the call. */
   intro:
-    "Answervio answers your customers' calls, handles everyday questions, takes down the job details and books available appointments. Even when you're on site or finished for the day.",
-  reassurances: [
-    "Every call, or only when you can't pick up",
-    "Books into Google Calendar, Cal.com or Calendly",
-    "Urgent calls put through to you",
+    "Answervio picks up while you work, books the visit, and puts the urgent ones through to your mobile.",
+  primaryLabel: "Try the free week",
+  secondaryLabel: "Hear a sample call",
+  orbLabel: "Start call",
+  asideEyebrow: "Free week",
+  asideTitle: "Seven days, no card",
+  asideNote: starterTerms,
+  asidePoints: [
+    "Keep the number on your van",
+    "Live the same afternoon",
+    "Answers from your website and price list",
+    "Books into your free slots",
+    "A short summary after every call",
   ],
+};
+
+/**
+ * "What it does" — the four front-desk jobs, two either side of a product panel.
+ * Every claim here is in docs/verified-product-capabilities.md. The centre
+ * panel is a mock of the dashboard, so it is labelled illustrative.
+ */
+export const whatItDoes = {
+  eyebrow: "What it does",
+  heading: "The four jobs you hate leaving the van for",
+  intro: "Pick up, book, write it down, or put it through. That's the lot.",
+  items: [
+    {
+      icon: "phone",
+      title: "Picks up when you can't",
+      body: "Every call, or only the ones that would otherwise ring out. It answers from your website and the files you upload.",
+    },
+    {
+      icon: "calendar",
+      title: "Books the visit on the call",
+      body: "It looks at your free slots, offers a time, books it and texts the caller so you don't have to chase.",
+    },
+    {
+      icon: "clipboard",
+      title: "Writes down what matters",
+      body: "Name, number, what's wrong and the postcode, written down for when you ring back.",
+    },
+    {
+      icon: "transfer",
+      title: "Puts people through when it should",
+      body: "If they need you, it rings your mobile with the reason. Otherwise it takes a clear message.",
+    },
+  ],
+  /** Mock dashboard cards in the centre panel. */
+  panel: {
+    answeredLabel: "Call answered",
+    answeredMeta: "2:14",
+    summaryLabel: "Call summary",
+    summaryTitle: "Boiler not working",
+    summaryBody: "First-time caller, wants a visit this week",
+    slotLabel: "Tue 3:00 PM",
+    caption: "Example",
+  },
 };
 
 /** The hero's compact call-to-booking sequence. */
 export const heroSequence = [
   { label: "Incoming call", detail: "07:42, from a new customer" },
   { label: "Request", detail: "Boiler not working" },
-  { label: "Details captured", detail: "Sarah Williams, TR1 2AB" },
+  { label: "Written down", detail: "Sarah Williams, TR1 2AB" },
   { label: "Slot offered", detail: "Tuesday, 3:00 pm" },
   { label: "Booked", detail: "Confirmation text sent" },
 ];
@@ -28,19 +83,19 @@ export const problem = {
     { when: "Up a ladder", text: "Halfway up, both hands on the job. Climbing down for every call isn't happening." },
     { when: "After hours", text: "Tea on the table, kids in the bath. Answer it, or lose the job to whoever does." },
   ],
-  turn: "Answervio gives customers a helpful answer while you keep working.",
+  turn: "Answervio picks up while you stay on the job.",
   turnBody:
-    "It answers in a natural conversation, deals with the everyday questions, writes down what the job is and books it in if you have a slot. You get a summary, not a voicemail.",
+    "It answers from your hours, prices and the areas you cover, writes down the address and the fault, and books a free slot when there is one. You read the summary when you stop.",
 };
 
 export const demoCall: CallExample = {
   lines: [
     { who: "caller", text: "Hi, my boiler isn't working. Can somebody come out this week?" },
-    { who: "answervio", text: "Of course. I can help arrange a visit. Could I take your name and postcode first?" },
+    { who: "answervio", text: "I can book someone in. What's your name and postcode?" },
     { who: "caller", text: "It's Sarah Williams, TR1 2AB." },
-    { who: "answervio", text: "Thank you. I have an available appointment on Tuesday at 3 pm. Would that work for you?" },
+    { who: "answervio", text: "I've got Tuesday at 3. Does that work?" },
     { who: "caller", text: "Yes, that's perfect." },
-    { who: "answervio", text: "You're booked in for Tuesday at 3 pm. I'll send your confirmation now." },
+    { who: "answervio", text: "You're booked for Tuesday at 3. I'll text you now." },
   ],
   sheet: {
     title: "Job sheet",
@@ -60,30 +115,30 @@ export const demoCall: CallExample = {
 export const demoRevealMap: number[][] = [[0], [], [1, 2], [3], [], [-1]];
 
 export const homeFeatures = {
-  heading: "Everything your front desk needs to handle. Without the extra interruption.",
+  heading: "Hours, the diary, the job notes, and the calls that still need you.",
   items: [
     {
       key: "everyday",
-      title: "Everyday calls, handled",
-      body: "Opening hours, areas covered, what you charge to come out: Answervio answers from the information you give it, in a natural conversation.",
+      title: "Hours, areas and the call-out",
+      body: "When you're open, where you work, and what you charge to come out. It answers from the website and price list you give it.",
       href: "/features#call-answering",
     },
     {
       key: "appointments",
-      title: "Appointments, in your diary",
+      title: "A slot in the diary",
       body: "It checks Google Calendar, Cal.com or Calendly, offers a free slot and books it, then texts the customer a confirmation.",
       href: "/features#booking",
     },
     {
       key: "details",
-      title: "Job details, captured",
-      body: "Name, number, postcode and what needs doing, plus any questions you add. Every call is summarised in your dashboard.",
+      title: "Name, number and the job",
+      body: "Postcode and what's wrong, plus any questions you add. The summary sits in your dashboard after the call.",
       href: "/features#caller-details",
     },
     {
       key: "important",
-      title: "Important calls, passed through",
-      body: "Write the rules for urgent calls, and they're put through to the number you choose. Everything else becomes a clear message.",
+      title: "Urgent calls on your mobile",
+      body: "You write which calls count as urgent. Those ring the number you choose. The rest wait as a message.",
       href: "/features#transfers",
     },
   ],
@@ -119,12 +174,12 @@ export const steps = [
     body: "Import your website, add your services, prices, hours and areas, and the questions callers ask most.",
   },
   {
-    title: "Decide how calls are handled",
+    title: "Set the rules",
     body: "In plain language, set when it answers, what it asks, when it books and which calls come to you.",
   },
   {
-    title: "Start answering and capturing enquiries",
-    body: "Switch it on. Every call is answered by your rules and summarised in your dashboard.",
+    title: "Switch it on",
+    body: "Every call follows your rules, and the summary is in your dashboard.",
   },
 ];
 

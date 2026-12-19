@@ -1,3 +1,5 @@
+import { starterTerms, trialTerms } from "./pricing";
+
 export type Faq = {
   id: string;
   q: string;
@@ -30,16 +32,16 @@ export const faqs: Faq[] = [
     category: "The basics",
     q: "What is Answervio?",
     a: [
-      "Answervio is an AI receptionist for your business phone. It answers calls in a natural conversation, handles everyday questions using the information you give it, takes down the caller's details, books appointments into your calendar and puts important calls through to you.",
+      "Answervio answers your business phone from the hours, prices and rules you set. It takes the caller's name and the job, books a visit in your calendar, and puts urgent calls through to your mobile.",
     ],
   },
   {
     id: "needs-me",
     category: "The basics",
     home: true,
-    q: "Does it need me to be there?",
+    q: "Do I have to sit by the phone?",
     a: [
-      "No. Once it's set up, Answervio handles calls on its own using your business information and the rules you've written. You only get involved when a call is put through to you, or when you pick up a message or booking afterwards.",
+      "It answers from the hours, prices and rules you've already set. You only jump in when a call is put through, or when you read the summary later.",
     ],
   },
   {
@@ -47,7 +49,7 @@ export const faqs: Faq[] = [
     category: "The basics",
     q: "Will callers know they're speaking to an AI?",
     a: [
-      "You write the greeting, so you decide how it introduces itself. We recommend telling callers they're speaking with an automated assistant. Most people simply want their question answered, and being upfront keeps their trust.",
+      "You write the greeting. Say it's an automated assistant. Callers want a time booked, and they want to know who they're talking to.",
     ],
   },
   {
@@ -55,44 +57,44 @@ export const faqs: Faq[] = [
     category: "The basics",
     q: "How is this different from voicemail or a phone menu?",
     a: [
-      "Voicemail waits for you to call back, and phone menus make callers press buttons. Answervio holds a conversation: it answers the question, takes the details and can book the appointment while the caller is still on the line.",
+      "Voicemail waits for you to call back, and a phone menu makes callers press buttons. Answervio answers the question, takes the details and can book the appointment while the caller is still on the line.",
     ],
   },
   {
     id: "keep-number",
     category: "Calls and your number",
     home: true,
-    q: "Can I keep my existing number?",
+    q: "Can I keep the number on my van?",
     a: [
-      "Yes. You can forward calls from the number your customers already use, so nothing on your van, website or cards needs to change. Call forwarding is set up with your phone provider, and the options available depend on that provider.",
-      "You can also use a new number from Answervio where numbers are available in your area.",
+      "Yes. Forward the number customers already call — nothing on the van, website or cards needs reprinting. How you switch forwarding on depends on your phone provider.",
+      "If you'd rather, we can give you a new local number where one's available.",
     ],
   },
   {
     id: "choose-when",
     category: "Calls and your number",
     home: true,
-    q: "Can I choose when Answervio answers?",
+    q: "Can I choose when it answers?",
     a: [
-      "Yes. Run it on every call, or only when you can't pick up, such as when you're on a job, the line is busy or you've finished for the day. You can change this whenever you like.",
+      "Yes. Every call, or only when you're on a job, the line's busy, or you've knocked off. Change it whenever you like — no call-centre contract to renegotiate.",
     ],
   },
   {
     id: "out-of-hours",
     category: "Calls and your number",
     home: true,
-    q: "Does it work out of hours?",
+    q: "What about evenings and weekends?",
     a: [
-      "Yes, if you want it to. Many people set Answervio to take calls in the evenings and at weekends, so callers get a helpful answer and you get a summary to deal with in the morning.",
+      "Leave it on after hours if you want. Callers still get an answer; you get a summary to deal with over breakfast instead of a pile of missed-call texts.",
     ],
   },
   {
     id: "cant-answer",
     category: "Calls and your number",
     home: true,
-    q: "What happens if it can't answer a question?",
+    q: "What if it doesn't know the answer?",
     a: [
-      "That's up to you. Answervio can take a clear message and email it to you, or put the caller through to the number you choose. You decide where that line sits.",
+      "You choose: it emails you a message, or it rings your mobile.",
     ],
   },
   {
@@ -110,7 +112,7 @@ export const faqs: Faq[] = [
     home: true,
     q: "Can it speak other languages?",
     a: [
-      "Answervio can reply in the caller's language. If you serve customers who speak a particular language, ask us and we'll confirm whether it's supported for your setup.",
+      "Yes — it can answer in the caller's language. If you've got customers who speak something specific, ask us and we'll tell you whether it's ready for your setup.",
     ],
   },
   {
@@ -119,7 +121,7 @@ export const faqs: Faq[] = [
     home: true,
     q: "Can it book appointments?",
     a: [
-      "Yes. Answervio works with Google Calendar, Cal.com and Calendly. It checks what's free, offers the caller available times, books the appointment and texts them a confirmation. It can handle reschedules and cancellations too.",
+      "Yes. It works with Google Calendar, Cal.com and Calendly. It checks what's free, offers a time, books it and texts a confirmation. Reschedules and cancellations too.",
     ],
   },
   {
@@ -136,7 +138,7 @@ export const faqs: Faq[] = [
     home: true,
     q: "How does it know about my business?",
     a: [
-      "You teach it. Import your website, upload PDFs, Word documents or text files, and add your services, prices, opening hours, areas you cover, policies and instructions in the dashboard. It answers from those facts, and you can update them whenever your business changes.",
+      "You teach it. Import the website, drop in PDFs or Word docs, and add services, prices, hours, areas and policies in the dashboard. It sticks to those facts — update them whenever the business changes.",
     ],
   },
   {
@@ -153,7 +155,7 @@ export const faqs: Faq[] = [
     home: true,
     q: "Can I see what callers asked?",
     a: [
-      "Yes. Every call gets a summary in your dashboard, alongside the recording, transcript, caller details and any booking. When Answervio takes a message you get an email alert, and you can switch on SMS alerts too.",
+      "Yes. Every call lands as a summary in the dashboard — recording, transcript, caller details and any booking. Messages trigger an email; SMS alerts are there if you want them.",
     ],
   },
   {
@@ -178,7 +180,7 @@ export const faqs: Faq[] = [
     home: true,
     q: "How do I get started?",
     a: [
-      "Create your account at app.answervio.com. Then connect your calls, teach Answervio about your business, decide how calls should be handled and switch it on. If you'd like to talk it through first, get in touch.",
+      "Open an account at app.answervio.com. Connect the calls, add your hours and prices, set the rules and switch it on. Want to ask something first? Email us.",
     ],
   },
   {
@@ -186,15 +188,22 @@ export const faqs: Faq[] = [
     category: "Getting started",
     q: "Do I need to be technical?",
     a: [
-      "No. Rules are written in plain language, and business information can come straight from your website. The one step outside Answervio is turning on call forwarding with your phone provider, which is usually a short setting or dial code.",
+      "You write the rules the way you'd explain them to a new starter. The step outside Answervio is turning on call forwarding with your phone provider.",
     ],
+  },
+  {
+    id: "free-trial",
+    category: "Getting started",
+    q: "How does the free trial work?",
+    a: [trialTerms, "Choose a monthly plan to keep taking calls after your trial. If you don’t choose one, call answering stops and you pay nothing."],
   },
   {
     id: "cost",
     category: "Getting started",
     q: "How much does it cost?",
     a: [
-      "We don't publish prices on this site yet. Tell us a little about your business and we'll explain what it would cost and what's included.",
+      starterTerms,
+      "All plans include bookings, urgent call transfers and call summaries. Compare the monthly allowances and extra minute rates on the pricing page.",
     ],
   },
 ];

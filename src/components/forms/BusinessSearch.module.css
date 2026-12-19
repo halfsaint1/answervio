@@ -1,0 +1,81 @@
+.search, .result {
+  position: relative;
+  scroll-margin-top: 8rem;
+  --input-height: 3.5rem;
+}
+.field, .chosen {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: var(--input-height);
+  background: white;
+  padding-inline: 1rem;
+  border: 1.5px solid #8ca99d;
+  border-radius: 0.65rem;
+  color: var(--pine);
+}
+.field:focus-within { border-color: var(--pine); box-shadow: 0 0 0 3px #103d3426; }
+.field svg, .menu svg, .chosen svg { flex: none; }
+.field input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  min-height: 3rem;
+  outline: none;
+  font-size: 1.0625rem;
+  scroll-margin-block: 10rem;
+}
+.field input::placeholder { color: #536c63; opacity: 1; }
+.action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.8rem;
+  min-height: 3.6rem;
+  margin-top: 0.75rem;
+  background: var(--gold);
+  color: var(--pine);
+  font-size: 1.16rem;
+  font-weight: 680;
+  border-radius: 0.65rem;
+  cursor: pointer;
+  text-decoration: none;
+  scroll-margin-block: 10rem;
+}
+.tip { color: var(--muted); margin-top: 1rem; text-align: center; font-size: 0.94rem; }
+.action:hover { background: #ffce62; }
+.menu {
+  margin-top: 0.45rem;
+  background: white;
+  border: 1px solid #c2cfc8;
+  border-radius: 0.65rem;
+  box-shadow: 0 10px 26px -14px #103d342b;
+  max-height: min(17rem, 36dvh);
+  overflow: auto;
+}
+
+.menu p { color: var(--muted); padding: 0.875rem 1.25rem; font-size: 0.875rem; }
+.menu li {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 1rem;
+  line-height: 1.3;
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.menu li:hover, .menu li[aria-selected="true"] { background: #ebf4ea; }
+.menu li[aria-selected="true"] { box-shadow: inset 4px 0 var(--pine); }
+.menu span, .chosen p { display: block; margin-top: 0.2rem; font-size: 0.9rem; color: var(--muted); }
+.chosen { padding: 0.6rem 0; border: none; background: none; line-height: 1.4; overflow-wrap: anywhere; }
+.chosen button { min-height: 44px; margin-left: auto; flex: none; text-decoration: underline; cursor: pointer; }
+
+@media (max-width: 410px) {
+  .menu li { gap: 0.55rem; padding-inline: 0.8rem; }
+  .field { padding-inline: 0.8rem; gap: 0.6rem; }
+}

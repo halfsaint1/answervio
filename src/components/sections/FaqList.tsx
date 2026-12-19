@@ -1,5 +1,3 @@
-import type { Faq } from "@/content/faq";
-
 type Item = { id: string; q: string; a: string[] };
 
 function Accordion({ items }: { items: Item[] }) {
@@ -22,7 +20,7 @@ function Accordion({ items }: { items: Item[] }) {
   );
 }
 
-export function FaqList({ items }: { items: Faq[] }) {
+export function FaqList({ items }: { items: Item[] }) {
   return <Accordion items={items} />;
 }
 

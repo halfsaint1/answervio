@@ -1,18 +1,26 @@
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://answervio.com").replace(/\/$/, "");
 
-/** Exact destinations used by the live answervio.com (verified 23 Nov 2026). */
+const signup = "https://app.answervio.com/en/signup";
 export const APP_LINKS = {
-  getStarted: "https://app.answervio.com",
+  signup,
+  getStarted: signup,
   logIn: "https://app.answervio.com",
 } as const;
 
 export const CONTACT_EMAIL = "admin@answervio.com";
 
+export const SOCIAL_LINKS = [
+  { id: "facebook", label: "Answervio on Facebook", href: "https://www.facebook.com" },
+  { id: "instagram", label: "Answervio on Instagram", href: "https://www.instagram.com" },
+  { id: "linkedin", label: "Answervio on LinkedIn", href: "https://www.linkedin.com" },
+  { id: "x", label: "Answervio on X", href: "https://x.com" },
+] as const;
+
 export const site = {
   name: "Answervio",
-  tagline: "AI receptionist for tradespeople",
+  tagline: "Someone answers while you're on the tools",
   description:
-    "Answervio answers your business calls when you can't, handles everyday questions, captures job details and books appointments into your calendar. Urgent calls are put through to you.",
+    "Answervio picks up your business calls, books the visit and puts the urgent ones through. Built for UK trades.",
 } as const;
 
 export type NavItem = { label: string; href: string };
@@ -20,7 +28,6 @@ export type NavItem = { label: string; href: string };
 export const primaryNav: NavItem[] = [
   { label: "How it works", href: "/how-it-works" },
   { label: "Features", href: "/features" },
-  { label: "Solutions", href: "/solutions" },
   { label: "Pricing", href: "/pricing" },
   { label: "Resources", href: "/resources" },
 ];
@@ -33,17 +40,6 @@ export const footerNav: { heading: string; items: NavItem[] }[] = [
       { label: "Features", href: "/features" },
       { label: "Pricing", href: "/pricing" },
       { label: "Questions", href: "/faq" },
-    ],
-  },
-  {
-    heading: "Trades",
-    items: [
-      { label: "Plumbers", href: "/solutions/plumbers" },
-      { label: "Electricians", href: "/solutions/electricians" },
-      { label: "Heating engineers", href: "/solutions/heating-engineers" },
-      { label: "Roofers", href: "/solutions/roofers" },
-      { label: "Builders", href: "/solutions/builders" },
-      { label: "Property maintenance", href: "/solutions/property-maintenance" },
     ],
   },
   {

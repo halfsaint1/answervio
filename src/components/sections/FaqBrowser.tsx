@@ -38,7 +38,7 @@ export function FaqBrowser({ faqs, categories }: FaqBrowserProps) {
           {q ? `${visible.length} ${visible.length === 1 ? "question" : "questions"} found` : `${faqs.length} questions`}
         </p>
         <nav aria-label="FAQ topics" className="mt-8 -ml-3 max-lg:hidden">
-          <p className="mono mb-2 pl-3 text-[var(--ink-3)]">Topics</p>
+          <p className="mb-2 pl-3 text-[0.875rem] font-[600] text-[var(--ink-3)]">Topics</p>
           <ul className="grid gap-0.5">
             {categories.map((c) => (
               <li key={c}>

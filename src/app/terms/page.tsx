@@ -1,68 +1,74 @@
 import Link from "next/link";
-import { LegalPage, Placeholder } from "@/components/sections/LegalPage";
+import { LegalPage } from "@/components/sections/LegalPage";
 import { CONTACT_EMAIL } from "@/content/site";
 import { pageMetadata } from "@/lib/metadata";
 
 export const metadata = pageMetadata({
   path: "/terms",
   title: "Website terms of use",
-  description: "Terms for using the answervio.com website. Draft for legal review.",
+  description: "Terms for using the answervio.com website and learning about Answervio's AI receptionist service.",
 });
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Website terms of use" updated="23 November 2026">
+    <LegalPage title="Website terms of use" updated="December 2026">
       <p>
-        These terms cover your use of this website, answervio.com. Using the Answervio service through app.answervio.com is covered
-        by separate terms: <Placeholder>link to the service terms</Placeholder>.
+        These terms cover your use of this website, answervio.com. When you create an account and use the Answervio AI
+        receptionist at <a href="https://app.answervio.com">app.answervio.com</a>, your subscription and call answering service
+        are governed by the terms presented during signup.
       </p>
 
       <h2>Who we are</h2>
       <p>
-        This website is run by <Placeholder>registered company name</Placeholder>, company number <Placeholder>number</Placeholder>,
-        registered office <Placeholder>address</Placeholder>. Email <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
+        This website is operated by Answervio, an AI receptionist and call answering service built for UK tradespeople and local
+        service businesses. You can reach us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
       </p>
 
       <h2>Using the site</h2>
       <ul>
-        <li>You may use the site to learn about Answervio and get in touch with us.</li>
+        <li>You may browse this website to learn about Answervio, review pricing and contact our team.</li>
         <li>
-          Please don&rsquo;t misuse it, for example by trying to gain unauthorised access, sending spam through the contact form or
-          introducing anything harmful.
+          Please don&rsquo;t misuse the site — including attempting unauthorised access, sending automated spam through the
+          contact form, or interfering with how the site runs.
         </li>
       </ul>
 
       <h2>Information on the site</h2>
       <p>
-        We work to keep the information here accurate, but features can change. The example calls, job sheets and call summaries are
-        illustrations written for this website. They are not recordings, real customers or guaranteed results. Check the details that
-        matter to you with us before you rely on them.
+        We keep the details on answervio.com accurate and up to date, including our free trial terms and monthly plans, though
+        features and pricing may evolve over time. Illustrative call flows, job sheets and calendar previews on this site are
+        examples showing how Answervio works rather than live customer recordings.
       </p>
 
       <h2>Our content</h2>
       <p>
-        The text, design and logo on this site belong to Answervio or its licensors. Photographs are used under the Unsplash licence.
-        Please don&rsquo;t copy our content for commercial use without permission.
+        The copy, design, software and Answervio branding on this website belong to Answervio or our licensors. Please
+        don&rsquo;t copy or republish our content for commercial use without our permission.
       </p>
 
       <h2>Links to other sites</h2>
-      <p>We link to other websites, including the Answervio app. We&rsquo;re not responsible for the content of sites we don&rsquo;t run.</p>
+      <p>
+        We link to the Answervio app and selected third-party sites. We aren&rsquo;t responsible for the content or availability
+        of websites we don&rsquo;t operate.
+      </p>
 
       <h2>Our liability</h2>
       <p>
-        <Placeholder>Liability wording to be drafted by legal adviser. Nothing in these terms limits liability that cannot be limited
-        under the law of England and Wales.</Placeholder>
+        This website is provided for general information about Answervio. To the fullest extent permitted by law, we are not
+        liable for indirect or consequential loss arising from your use of this website. Nothing in these terms limits or
+        excludes liability that cannot legally be limited under the laws of England and Wales, including liability for fraud or
+        death or personal injury caused by negligence.
       </p>
 
       <h2>Privacy</h2>
       <p>
-        How we use personal information is explained in our <Link href="/privacy">privacy notice</Link>.
+        How we handle personal information is explained in our <Link href="/privacy">privacy notice</Link>.
       </p>
 
       <h2>Governing law</h2>
       <p>
-        These terms are governed by the law of <Placeholder>England and Wales</Placeholder>, and the courts of{" "}
-        <Placeholder>England and Wales</Placeholder> have jurisdiction.
+        These terms are governed by the laws of England and Wales, and any disputes are subject to the jurisdiction of the courts
+        of England and Wales.
       </p>
     </LegalPage>
   );

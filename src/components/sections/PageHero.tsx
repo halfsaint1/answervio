@@ -21,22 +21,22 @@ type PageHeroProps = {
   photoCard?: ReactNode;
 };
 
-export function PageHero({ title, intro, actions, photo, crumbs, aside, crumbCurrent, eyebrow, photoCard }: PageHeroProps) {
+export function PageHero({ title, intro, actions, photo, crumbs, aside, crumbCurrent, photoCard }: PageHeroProps) {
   const side = photo || aside;
   const centred = !side;
   return (
     <section
-      className="border-b border-[var(--line)] bg-[linear-gradient(to_bottom,#fff_0%,#fff_45%,var(--mist)_100%)]"
+      className="border-b border-[var(--line)] bg-[var(--bg)]"
       aria-labelledby="page-heading"
     >
       <div
-        className={`wrap grid gap-10 pt-10 pb-14 md:pt-16 md:pb-20 ${
-          side ? "items-center lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)] lg:gap-14" : "justify-items-center text-center"
+        className={`wrap grid gap-10 pt-10 pb-14 md:pt-16 md:pb-18 ${
+          side ? "items-center lg:grid-cols-[minmax(0,1.08fr)_minmax(0,1fr)] lg:gap-14" : "justify-items-center text-center"
         }`}
       >
         <div className={centred ? "grid justify-items-center" : ""}>
           {crumbs ? (
-            <nav aria-label="Breadcrumb" className="mb-6">
+            <nav aria-label="Breadcrumb" className="mb-5">
               <ol className="flex flex-wrap items-center gap-1.5 text-[0.875rem] text-[var(--ink-3)]">
                 {crumbs.map((c) => (
                   <li key={c.href} className="flex items-center gap-1.5">
@@ -52,18 +52,17 @@ export function PageHero({ title, intro, actions, photo, crumbs, aside, crumbCur
               </ol>
             </nav>
           ) : null}
-          {eyebrow ? <p className="eyebrow mb-4">{eyebrow}</p> : null}
-          <h1 id="page-heading" className={`page-title ${centred ? "max-w-[20ch]" : "max-w-[18ch]"}`}>
+          <h1 id="page-heading" className={`page-title ${centred ? "max-w-[26ch]" : "max-w-[18ch]"}`}>
             {title}
           </h1>
-          {intro ? <div className={`lead mt-6 ${centred ? "max-w-[44rem]" : "max-w-[40rem]"}`}>{intro}</div> : null}
+          {intro ? <div className={`lead mt-5 ${centred ? "max-w-[46rem]" : "max-w-[40rem]"}`}>{intro}</div> : null}
           {actions ? (
             <div className={`mt-8 flex flex-col gap-3 sm:flex-row ${centred ? "justify-center" : ""}`}>{actions}</div>
           ) : null}
         </div>
         {photo ? (
-          <div className="stage border border-[var(--line)] p-2.5 sm:p-3">
-            <div className="photo aspect-[5/4] rounded-[calc(var(--r-l)-6px)] lg:aspect-[4/3]">
+          <div className="relative">
+            <div className="photo aspect-[5/4] rounded-[1rem] lg:aspect-[4/3]">
               <Image src={photo.src} alt={photo.alt} fill preload sizes="(min-width: 1200px) 540px, (min-width: 1024px) 44vw, 100vw" />
             </div>
             {photoCard ? (

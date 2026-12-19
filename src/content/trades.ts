@@ -136,9 +136,9 @@ export const trades: Trade[] = [
         "Answervio answers while you're testing circuits or up in a loft. It books EICRs and estimates, takes the details you need and puts safety concerns straight through to you.",
     },
     hero: {
-      headline: "Stay focused on the wiring. We'll handle the ringing.",
+      headline: "Stay on the wiring. The phone still gets answered.",
       intro:
-        "Answervio answers while you're testing a circuit or crawling through a loft. It books EICRs and estimates, collects the details you need and puts anything that sounds unsafe straight through to you.",
+        "Answervio answers while you're testing a circuit or crawling through a loft. It books EICRs and estimates, takes the details you need and puts a burning smell or a shock straight through to you.",
       photo: photos.electrician,
     },
     indexLine: "Faults, EICRs and EV charger enquiries, without breaking off mid-circuit.",
@@ -153,7 +153,7 @@ export const trades: Trade[] = [
         body: "A burning smell or a scorched socket needs a person, now. A quote for outside lights can wait until this evening.",
       },
       {
-        title: "Enquiries need qualifying",
+        title: "Quotes need a few answers first",
         body: "EV chargers, rewires and consumer unit upgrades all need the right questions answered before you can price them.",
       },
       {
@@ -195,7 +195,7 @@ export const trades: Trade[] = [
     benefits: [
       "No more breaking off mid-job to answer the phone",
       "Safety calls reach you, routine work gets booked",
-      "EV and rewire enquiries arrive already qualified",
+      "EV and rewire calls arrive with the answers you need to price them",
       "Landlord bookings come with access details",
     ],
     setup: [
@@ -210,8 +210,8 @@ export const trades: Trade[] = [
         a: "No. It's not a substitute for an electrician and shouldn't tell anyone how to fix something. You can give it a safe instruction to pass on, such as advising callers in danger to contact the emergency services, and have the call put through to you.",
       },
       {
-        q: "Can it qualify EV charger enquiries?",
-        a: "Yes. Give it the questions you'd ask, and the answers appear in the call summary so you can price the job or book a survey.",
+        q: "Can it ask about an EV charger?",
+        a: "Yes. Give it the questions you'd ask. The answers appear in the call summary so you can price the job or book a survey.",
       },
       {
         q: "Can it book EICRs for letting agents?",
@@ -219,8 +219,8 @@ export const trades: Trade[] = [
       },
     ],
     close: {
-      heading: "Stay on the tools.",
-      body: "Answervio books the routine work and passes the urgent calls to you.",
+      heading: "Stay on the board.",
+      body: "Answervio books the EICRs and estimates, and puts the safety calls through to you.",
     },
   },
   {
@@ -238,7 +238,7 @@ export const trades: Trade[] = [
         "Breakdowns, annual services and new boiler enquiries all arrive at once when the weather turns. Answervio answers them, books what can be booked and puts the priority calls through to you.",
       photo: photos.heatingPlantRoom,
     },
-    indexLine: "Breakdowns, annual services and seasonal rushes, handled while you're on the tools.",
+    indexLine: "Breakdowns, annual services and the first cold morning, while you're on the tools.",
     indexExample: "“I'd like to book my annual boiler service, please.”",
     pains: [
       {
@@ -384,7 +384,7 @@ export const trades: Trade[] = [
     features: [
       { key: "booking", title: "Inspections, booked", body: "It books survey and inspection visits into your free slots, so the next step is already in the diary." },
       { key: "caller-details", title: "The condition, in their words", body: "What's happened, where, whether water is coming in, and how to reach them." },
-      { key: "call-answering", title: "Weather spikes, answered", body: "When the phone rings all morning after a storm, callers get a helpful answer instead of voicemail." },
+      { key: "call-answering", title: "After a storm", body: "When the phone rings all morning, callers get an inspection booked or a message you can read later." },
     ],
     benefits: [
       "Stay on the roof until the job's done",
@@ -413,7 +413,7 @@ export const trades: Trade[] = [
       },
     ],
     close: {
-      heading: "Finish the ridge. We'll take the call.",
+      heading: "Finish the ridge. The inspection gets booked.",
       body: "Answervio books the inspection and leaves you a summary for when you're back on the ground.",
     },
   },
@@ -427,12 +427,12 @@ export const trades: Trade[] = [
         "New project enquiries, site visits and quote requests, answered while you're on site. Answervio books visits and gives you a summary to price from, day or night.",
     },
     hero: {
-      headline: "Keep the site moving. Let the enquiries come to you.",
+      headline: "Stay on site. The enquiry still gets a visit.",
       intro:
-        "Extension enquiries and quote requests don't wait for a tea break. Answervio answers, finds out what the customer is planning, books the site visit and leaves you a tidy summary to price from.",
+        "Extension enquiries don't wait for a tea break. Answervio asks what they're planning, books the site visit and leaves a summary you can price from.",
       photo: photos.builder,
     },
-    indexLine: "Extensions, renovations and quote requests, captured while you're on site.",
+    indexLine: "Extensions, renovations and quote requests, written down while you're on site.",
     indexExample: "“We're planning a rear extension and want to get a quote.”",
     pains: [
       {
@@ -484,7 +484,7 @@ export const trades: Trade[] = [
       { key: "transfers", title: "Existing clients still reach you", body: "Put known clients or suppliers through during working hours, or take a message for later." },
     ],
     benefits: [
-      "Enquiries captured without leaving the site",
+      "The enquiry is written down before you leave the site",
       "Site visits booked without phone tag",
       "Summaries you can price from",
       "Polite answers for jobs you don't take",
@@ -510,8 +510,8 @@ export const trades: Trade[] = [
       },
     ],
     close: {
-      heading: "Keep building. We'll book the next job in.",
-      body: "Answervio handles the first call so the next project is already in your diary.",
+      heading: "Keep laying the blocks.",
+      body: "Answervio takes the first call and books the site visit into your diary.",
     },
   },
   {
@@ -576,8 +576,8 @@ export const trades: Trade[] = [
       aside: "Water coming through a ceiling, or no heating with a vulnerable tenant, would follow your urgent rule and go to the on-call number.",
     },
     features: [
-      { key: "caller-details", title: "Structured intake", body: "The same questions for every request: property, contact, issue, access and urgency, so nothing comes back half-written." },
-      { key: "transfers", title: "Urgent problems escalated", body: "Your rules decide what counts as urgent, and those calls are put through to the number you choose." },
+      { key: "caller-details", title: "The same questions every time", body: "Property, contact, the fault, access and how urgent it is, so nothing comes back half-written." },
+      { key: "transfers", title: "Urgent problems go to on-call", body: "You decide what counts as urgent, and those calls ring the number you choose." },
       { key: "summaries", title: "A record of every call", body: "Summaries, transcripts and caller details sit together in one dashboard, ready to pass on." },
     ],
     benefits: [

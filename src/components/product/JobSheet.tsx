@@ -1,4 +1,4 @@
-import { Check, ClipboardList } from "lucide-react";
+import { Check } from "lucide-react";
 import type { JobSheet as JobSheetData } from "@/content/types";
 
 type JobSheetProps = {
@@ -15,13 +15,8 @@ export function JobSheet({ sheet, revealed, stamped = true, className = "", head
   return (
     <div className={`job-card ${className}`}>
       <div className="job-card-head">
-        <Title className="job-card-title m-0">
-          <span className="grid h-8 w-8 flex-none place-items-center rounded-[8px] bg-[var(--brand-tint)] text-[var(--brand-ink)]" aria-hidden="true">
-            <ClipboardList className="h-4 w-4" />
-          </span>
-          {sheet.title}
-        </Title>
-        <span className="mono text-[var(--ink-3)]">Illustrative {sheet.reference.toLowerCase()}</span>
+        <Title className="job-card-title m-0">{sheet.title}</Title>
+        <span className="text-[0.8125rem] text-[var(--ink-3)]">Example summary</span>
       </div>
       <dl className="m-0">
         {sheet.rows.map((row, i) => {

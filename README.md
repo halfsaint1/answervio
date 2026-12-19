@@ -2,7 +2,9 @@
 
 The marketing website for [Answervio](https://answervio.com), an AI receptionist for tradespeople. It's built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4, with design tokens as CSS custom properties. There's no database or CMS: content lives in typed files in `src/content/`.
 
-The product itself lives at `https://app.answervio.com`. Every "Get started" and "Log in" link points there, exactly as on the live site.
+The product itself lives at `https://app.answervio.com`. Trial signups go to `/en/signup` on the app and login links go to its root.
+
+The trial, GBP plans and extra minute rates in `src/content/pricing.ts` drive the marketing pages and monthly cost estimate. The app manages activation, call metering, trial expiry and billing separately. Before publishing a pricing change, check that the app honours the advertised terms.
 
 ## Requirements
 
@@ -29,6 +31,9 @@ npm run start                # serves the build on port 3000
 | Variable | Required | Purpose |
 | --- | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | Recommended | Public origin used in canonical links, the sitemap, robots.txt, Open Graph and JSON-LD. Defaults to `https://answervio.com` |
+| `NEXT_PUBLIC_LOBBYSTACK_ORIGIN` | For live voice trial | Origin of your self-hosted LobbyStack admin app (no trailing slash). Allows the microphone Permissions-Policy for that origin. |
+| `NEXT_PUBLIC_LOBBYSTACK_WIDGET_KEY` | For live voice trial | Website widget key from LobbyStack (Agents → Channels → Website widget). Loads `/embed.js?key=…` on the home page. |
+| `GOOGLE_PLACES_API_KEY` | Optional | Google Places Autocomplete for the hero business search. Without it, `/api/places` uses Photon (OpenStreetMap). |
 | `RESEND_API_KEY` | For the contact form | API key from [Resend](https://resend.com) |
 | `CONTACT_TO_EMAIL` | For the contact form | Where enquiries are delivered. Comma-separate several addresses |
 | `CONTACT_FROM_EMAIL` | For the contact form | Sender on a domain verified in Resend, for example `Answervio website <website@answervio.com>` |

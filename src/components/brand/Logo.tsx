@@ -1,35 +1,28 @@
 type LogoProps = {
-  /** "dark" for white and mist backgrounds, "light" for night bands. */
   tone?: "light" | "dark";
   className?: string;
+  wordmarkOnly?: boolean;
 };
 
-export function LogoMark({ tone = "dark", className }: LogoProps) {
-  const tile = tone === "light" ? "#ffffff" : "var(--ink)";
-  const handset = tone === "light" ? "var(--ink)" : "#ffffff";
+// The crossbar of the A loops back on itself like a telephone cord.
+export function LogoMark({ tone = "dark", className }: Omit<LogoProps, "wordmarkOnly">) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false" className={className}>
-      <rect width="32" height="32" rx="9" fill={tile} />
-      <g transform="translate(5.2 6.4) scale(0.86)">
-        <path
-          d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"
-          fill="none"
-          stroke={handset}
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-      </g>
-      <circle cx="23.2" cy="9" r="3.4" fill="var(--signal)" />
+    <svg viewBox="0 0 48 44" fill="none" strokeLinecap="round" className={className} aria-hidden="true">
+      <path
+        stroke={tone === "light" ? "#fff" : "#103d34"}
+        strokeWidth="6.8"
+        d="M4 36 14 13C18 3 27 4 29 14L33 30C35 39 41 38 44 30M31 24C29 16 17 17 16 28C15 39 28 40 32 28"
+      />
+      <path stroke="#eba526" strokeWidth="4.5" d="m36 10 3-5m1 12 5-2" />
     </svg>
   );
 }
 
-export function Logo({ tone = "dark", className }: LogoProps) {
+export function Logo({ tone = "dark", className = "", wordmarkOnly }: LogoProps) {
   return (
-    <span className={`inline-flex items-center gap-2.5 ${className ?? ""}`}>
-      <LogoMark tone={tone} className="h-8 w-8 shrink-0" />
-      <span className="text-[1.3125rem] leading-none font-[650] tracking-[-0.03em]">Answervio</span>
+    <span className={`inline-flex items-center gap-2 align-middle leading-none ${tone === "light" ? "text-white" : "text-[#103d34]"} ${className}`}>
+      {!wordmarkOnly && <LogoMark tone={tone} className="w-[1.35em] text-[1.8rem]" />}
+      <span className="text-[1.825rem] font-bold tracking-[-0.065em]">answervio</span>
     </span>
   );
 }
