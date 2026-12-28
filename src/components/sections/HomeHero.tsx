@@ -17,7 +17,7 @@ export function HomeHero() {
     <section className={styles.hero} aria-labelledby="hero-heading">
       <div className={styles.inner}>
         <h1 id="hero-heading">
-          AI call answering for UK trades{" "}
+          <strong>AI call answering for UK trades</strong>{" "}
           <span className={styles.offer}>
             Try it free for {trial.days} days
             <svg aria-hidden="true" fill="none" viewBox="0 0 570 25" preserveAspectRatio="none">

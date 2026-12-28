@@ -1,4 +1,5 @@
 import { ArrowUp } from "lucide-react";
+import { HomeCallPlayer } from "@/components/sections/HomeCallPlayer";
 import { HomeHero } from "@/components/sections/HomeHero";
 import { HomePhoneAnswering } from "@/components/sections/HomePhoneAnswering";
 import { HomeControl } from "@/components/sections/HomeControl";
@@ -65,6 +66,7 @@ export default function HomePage() {
   return (
     <div className={styles.page}>
       <HomeHero />
+      <HomeCallPlayer />
       <HomeSetup />
       <HomePhoneAnswering />
       <HomeRoiCalculator />
